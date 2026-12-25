@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'documents.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
@@ -162,6 +162,18 @@ class _HomeState extends State<Home> {
   }
 
   void openSection(int i) {
+        if (i == 3 || i == 13) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
+          builder: (_) => DocumentsPage(
+            hindi: widget.hindi,
+            study: i == 13,
+          ),
+        ),
+      );
+      return;
+        }
     Navigator.push(
       context,
       MaterialPageRoute(
